@@ -1,0 +1,11 @@
+groups:
+- name: model_monitoring
+  rules:
+  - alert: ModelF1Low
+    expr: model_f1_score < 0.45
+    for: 20s
+    labels:
+      severity: critical
+    annotations:
+      summary: "F1 модели упал ниже 0.45"
+      description: "Текущий F1 = {{ $value }}"
